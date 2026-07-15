@@ -71,9 +71,9 @@ Start from scratch with a topic, rough outline, or text pasted into chat. Or tur
 ## What happens when you use it
 
 1. **Share your starting point.** Paste a brief, outline, or text; attach a PPTX/PDF/images; or point the agent to a local folder.
-2. **Answer a few practical questions.** The Skill asks only for what is missing: goal, audience, language, approximate slide count, and where the deck will be viewed.
-3. **Choose the visual direction.** Name a template below, ask for three suggested directions, deliberately mix named templates, or request a new visual system.
-4. **Review the story, then get the deck.** The agent proposes a concise structure, builds the HTML presentation, and checks every slide for overflow, missing assets, contrast, and offline use.
+2. **Confirm four choices in one go.** Before it looks at style, the Skill always asks for your purpose, approximate slide count, content status, and content density — even if some of that seems obvious from your material. This keeps the direction explicit instead of guessed.
+3. **Choose the visual direction.** Only after those four answers does it show or suggest templates. Name a template below, ask for three suggested directions, deliberately mix named templates, or request a new visual system.
+4. **Review the story, then get the deck.** The agent reads your materials, proposes a concise structure, builds the HTML presentation, and checks every slide for overflow, missing assets, contrast, and offline use.
 5. **Choose how to deliver it.** Keep the files, export a PDF, get publishing instructions, or explicitly ask for deployment help.
 
 ## Install and start

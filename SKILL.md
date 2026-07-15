@@ -9,10 +9,21 @@ Create an offline-capable HTML deck. Do not create a PPTX. Treat supplied PPTX/P
 
 ## Workflow
 
-1. Read supplied material before asking questions. For files, run `scripts/extract_content.py <file-or-directory>`.
-2. Confirm only missing essentials: purpose, audience, language, approximate slide count, aspect ratio (default 16:9), content density (speaker-led or reading-first), and playback scene.
-3. Propose a concise narrative structure. For speaker-led decks, split ideas across more slides rather than shrinking text; for reading-first decks, make each page self-explanatory without becoming crowded.
-4. Let the user choose a template before creating the full deck:
+1. **Run the mandatory intake before any style work.** In one turn, collect all four fields below, even when the brief, filename, attached material, or prior conversation appears to supply one or more of them. These are confirmation choices, not facts the agent may freely infer:
+   - **Purpose:** what the presentation needs to achieve.
+   - **Slide count:** the desired approximate page count or range.
+   - **Content status:** choose one: topic only; rough outline/notes; developed text/document; existing deck (PPTX/PDF/HTML); or a mixed source packet.
+   - **Content density:** choose `speaker-led` (short, presentation-first slides) or `reading-first` (self-explanatory slides).
+   - Use the host's native structured-question UI when it is available. Otherwise send all four questions in one numbered message; use this shape and do not split it across turns:
+     1. Purpose: what should this presentation achieve?
+     2. Slide count: what approximate number or range do you want?
+     3. Content status: `1` topic only, `2` rough outline/notes, `3` developed text/document, `4` existing PPTX/PDF/HTML, or `5` mixed sources?
+     4. Density: `1` speaker-led or `2` reading-first?
+   - A user may explicitly choose “agent decides” for a field; record that as their answer rather than silently inferring it.
+2. **Hard gate:** do not read or extract supplied material, propose an outline, shortlist templates, generate title slides, or make any visual/style preview until answers to all four intake fields are received.
+3. After the intake is answered, read supplied material. For files, run `scripts/extract_content.py <file-or-directory>`. Confirm only any still-needed delivery details: audience, language, aspect ratio (default 16:9), and playback scene.
+4. Propose a concise narrative structure. For speaker-led decks, split ideas across more slides rather than shrinking text; for reading-first decks, make each page self-explanatory without becoming crowded.
+5. Let the user choose a template before creating the full deck:
    - Start with the 12 featured templates in `README.md` or `gallery/index.html`.
    - Read `references/template-catalog.md` to match mood, density, scheme, and formality.
    - If the user does not name a template, shortlist three visually distinct candidates and make title-slide previews using their actual title and subtitle. Also offer a template mix or a free redraw direction.
@@ -20,10 +31,10 @@ Create an offline-capable HTML deck. Do not create a PPTX. Treat supplied PPTX/P
    - A free redraw must be newly authored for the brief; do not relabel a bundled template as a free direction. A mix must identify the source templates and the deliberate combination.
    - Treat a free-redraw preview as a design system: once selected, preserve its typography, palette, composition, decorative vocabulary, and motion across the full deck.
    - Accept an exact template name from the full 34-template catalog.
-5. Copy the selected template with `scripts/copy_template.py <slug> <output-dir>`. Read that template's `design.md` and `template.html` before adapting it.
-6. Preserve the selected template's fonts, palette, grid, decorative vocabulary, slide classes, and native navigation runtime. Replace only placeholder content, images, labels, dates, names, and statistics. Extend missing layouts using the selected design system. Do not mix templates unless the user explicitly chose a mix. For an offline delivery, vendor any required font files with their own licenses, or use `scripts/prepare_offline.py <deck.html>` and explicitly disclose the system-font fallback.
-7. Add only the controls required by the playback scene. Read `references/playback-modes.md` before implementing controls. Preserve a template's native runtime when it already covers the scene. Use `assets/runtime/presentation-enhancements.js` only for a deck whose structure it supports, and do not add a second competing navigation system.
-8. Run `scripts/check_deck.py <deck-directory-or-html> --offline` and visually inspect each rendered slide. Fix overflow, clipped text, missing local assets, remote dependencies, poor contrast, and control overlap before handoff.
+6. Copy the selected template with `scripts/copy_template.py <slug> <output-dir>`. Read that template's `design.md` and `template.html` before adapting it.
+7. Preserve the selected template's fonts, palette, grid, decorative vocabulary, slide classes, and native navigation runtime. Replace only placeholder content, images, labels, dates, names, and statistics. Extend missing layouts using the selected design system. Do not mix templates unless the user explicitly chose a mix. For an offline delivery, vendor any required font files with their own licenses, or use `scripts/prepare_offline.py <deck.html>` and explicitly disclose the system-font fallback.
+8. Add only the controls required by the playback scene. Read `references/playback-modes.md` before implementing controls. Preserve a template's native runtime when it already covers the scene. Use `assets/runtime/presentation-enhancements.js` only for a deck whose structure it supports, and do not add a second competing navigation system.
+9. Run `scripts/check_deck.py <deck-directory-or-html> --offline` and visually inspect each rendered slide. Fix overflow, clipped text, missing local assets, remote dependencies, poor contrast, and control overlap before handoff.
 
 ## Playback scenes
 

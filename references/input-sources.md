@@ -1,10 +1,12 @@
 # Input sources
 
-Read existing material before asking the user to repeat it.
+Do not inspect or extract supplied material until the mandatory four-field intake in `SKILL.md` is answered. The intake is a deliberate confirmation step: never skip it because a brief, filename, or attachment appears to contain the answer.
+
+After that intake, read existing material before asking the user to repeat it.
 
 ## Brief or chat text
 
-Extract the objective, audience, speaker, message hierarchy, source facts, language, and any explicit visual or brand constraints. Ask only for facts that materially change the deck.
+Extract the objective, audience, speaker, message hierarchy, source facts, language, and any explicit visual or brand constraints. The user's confirmed purpose, slide count, content status, and density take precedence over an inferred reading of the material.
 
 ## PPTX or PDF
 
