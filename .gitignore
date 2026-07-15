@@ -1,0 +1,5 @@
+.DS_Store
+rendered-slides/
+presentation-content.json
+*-media/
+*.pdf

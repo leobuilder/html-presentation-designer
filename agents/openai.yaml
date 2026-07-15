@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML Presentation Designer"
+  short_description: "Create polished HTML presentations from any material"
+  default_prompt: "Use $html-presentation-designer to turn my materials into a polished HTML presentation."
