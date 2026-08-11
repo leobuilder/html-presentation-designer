@@ -26,7 +26,8 @@ Run **one** of these commands in Terminal. After installing, start a new convers
 ### Codex
 
 ```bash
-git clone https://github.com/leobuilder/html-presentation-designer.git ~/.codex/skills/html-presentation-designer
+git clone --depth 1 https://github.com/leobuilder/html-presentation-designer.git ~/.codex/skills/html-presentation-designer
+~/.codex/skills/html-presentation-designer/scripts/verify-install.sh
 ```
 
 Or, instead of using Terminal, paste this into Codex and let it install the Skill for you:
@@ -34,6 +35,8 @@ Or, instead of using Terminal, paste this into Codex and let it install the Skil
 ```text
 Install the Skill from https://github.com/leobuilder/html-presentation-designer
 ```
+
+If the install reports that templates or scripts are missing, it was installed as a sparse checkout. Run the displayed recovery command, then rerun `scripts/verify-install.sh`; do not use the Skill until the check passes.
 
 After installation, paste this into a new Codex task:
 
