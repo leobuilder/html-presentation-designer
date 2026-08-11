@@ -8,6 +8,7 @@ required=(
   "README.md"
   "gallery/index.html"
   "assets/template-index.json"
+  "assets/previews"
   "assets/runtime/presentation-enhancements.js"
   "assets/templates"
   "references/template-catalog.md"

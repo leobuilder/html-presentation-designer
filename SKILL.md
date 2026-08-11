@@ -13,7 +13,7 @@ Complete these gates in order. Do not build, initialize a website, generate imag
 
 1. **Installation gate.** Run `scripts/verify-install.sh` before using bundled templates, scripts, references, or the gallery. If it fails, stop and report the missing resources. When it identifies a sparse Git checkout, restore the listed directories, rerun the check, and proceed only after it passes. Do not silently replace missing templates with an unapproved free redraw.
 2. **Intake gate.** Use the four required confirmation fields in Workflow step 2. If any answer is absent, ask the complete four-question intake and end the turn. Do not read or extract supplied material, infer an answer, or continue to style work.
-3. **Visual-direction gate.** After the intake and source-reading steps are complete, propose the narrative structure and wait for the user to select a template, template mix, or explicitly approve a free redraw. Do not create the full deck before that selection.
+3. **Visual-direction gate.** After the intake and source-reading steps are complete, propose the narrative structure, show 3–5 existing template preview images, and wait for the user to select templates to trial. Do not create the full deck before the user chooses a direction after reviewing content previews.
 
 If a website-building or hosting skill also applies, treat it as a delivery capability only: do not initialize, build, or publish a site until all three gates above are complete. Never publish unless the user explicitly authorizes deployment.
 
@@ -34,7 +34,16 @@ If a website-building or hosting skill also applies, treat it as a delivery capa
 3. **Hard gate:** do not read or extract supplied material, propose an outline, shortlist templates, generate title slides, make any visual/style preview, initialize a site, or start a development server until answers to all four intake fields are received.
 4. After the intake is answered, read supplied material. For files, run `scripts/extract_content.py <file-or-directory>`. Confirm only any still-needed delivery details: audience, language, aspect ratio (default 16:9), and playback scene.
 5. Propose a concise narrative structure. For speaker-led decks, split ideas across more slides rather than shrinking text; for reading-first decks, make each page self-explanatory without becoming crowded.
-6. Complete the visual-direction gate. Let the user choose a template before creating the full deck:
+6. Complete the visual-direction gate in two rounds. Do not skip either round:
+
+   **Round A — select templates to trial.** Recommend 3–5 visually distinct bundled templates, selected with `references/template-catalog.md`. Show one existing preview image for every recommended template directly in the response, using a local file from `assets/previews/` and naming its exact slug. Do not offer names alone when image rendering is available. State one concise reason each template suits the brief and ask the user to select one to three templates to trial.
+
+   - If the host cannot render local images, give this fallback link: `https://github.com/leobuilder/html-presentation-designer#template-gallery`. Tell the user to open **Template gallery**, scroll to the named template headings, and reply with one to three exact slugs to trial. Do not merely link to the repository home page.
+   - If the user already names one or more templates, still show their existing preview images before trial work unless they explicitly say they have reviewed them.
+
+   **Round B — compare real content previews.** For every template the user selects to trial, create exactly three content-slide draft designs using the same three narrative beats. Render and show those three pages before creating the full deck. They must be real adaptations of the chosen template, not a title card, wireframe, or text description. Label each set with its template slug. Then ask the user to choose one template or explicitly name a fusion; do not continue to the full deck in the same turn.
+
+   Let the user choose a template before creating the full deck:
    - Start with the 12 featured templates in `README.md` or `gallery/index.html`.
    - Read `references/template-catalog.md` to match mood, density, scheme, and formality.
    - If the user does not name a template, shortlist three visually distinct candidates and make title-slide previews using their actual title and subtitle. Also offer a template mix or a free redraw direction.
@@ -42,7 +51,7 @@ If a website-building or hosting skill also applies, treat it as a delivery capa
    - A free redraw must be newly authored for the brief; do not relabel a bundled template as a free direction. A mix must identify the source templates and the deliberate combination.
    - Treat a free-redraw preview as a design system: once selected, preserve its typography, palette, composition, decorative vocabulary, and motion across the full deck.
    - Accept an exact template name from the full 34-template catalog.
-7. After the user selects, copy the selected template with `scripts/copy_template.py <slug> <output-dir>`. Read that template's `design.md` and `template.html` before adapting it.
+7. After the user chooses a final template or approved fusion, copy the selected template with `scripts/copy_template.py <slug> <output-dir>`. Read that template's `design.md` and `template.html` before adapting it.
 8. Preserve the selected template's fonts, palette, grid, decorative vocabulary, slide classes, and native navigation runtime. Replace only placeholder content, images, labels, dates, names, and statistics. Extend missing layouts using the selected design system. Do not mix templates unless the user explicitly chose a mix. For an offline delivery, vendor any required font files with their own licenses, or use `scripts/prepare_offline.py <deck.html>` and explicitly disclose the system-font fallback.
 9. Add only the controls required by the playback scene. Read `references/playback-modes.md` before implementing controls. Preserve a template's native runtime when it already covers the scene. Use `assets/runtime/presentation-enhancements.js` only for a deck whose structure it supports, and do not add a second competing navigation system.
 10. Run `scripts/check_deck.py <deck-directory-or-html> --offline` and visually inspect each rendered slide. Fix overflow, clipped text, missing local assets, remote dependencies, poor contrast, and control overlap before handoff.

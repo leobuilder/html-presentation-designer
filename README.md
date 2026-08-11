@@ -44,6 +44,10 @@ After installation, paste this into a new Codex task:
 Use $html-presentation-designer to create a web presentation about my new product. I only have a rough outline; show me three visual directions first.
 ```
 
+### How visual selection works
+
+After the required intake, the Skill shows 3–5 existing template preview images and asks you to choose up to three templates to trial. It then makes three real content-slide drafts for each selected template before asking you to choose a final direction or a deliberate mix. If your agent cannot render local images, open [Template gallery](https://github.com/leobuilder/html-presentation-designer#template-gallery), scroll to the named template headings, and reply with the exact template slugs you want to trial.
+
 ### Claude Code
 
 ```bash
